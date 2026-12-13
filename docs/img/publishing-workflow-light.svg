@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1560 900" width="1560" height="900" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Publishing workflow</title>
+  <desc id="desc">Private has a main branch, Auditory has dev and rls, and Public has its own main branch. The open-ended striped band spans all three rows of Private main to indicate an unspecified stage. The update arrow drops to unstaged dev and rises to committed dev. A solid review arrow wraps around the release steps and ends at committed rls. The dashed review arrow ends at unstaged rls. From unstaged rls, audit goes directly to committed rls or, in its special sense, to staged rls. From staged rls, approve goes to committed rls. From committed rls, publish goes to unstaged main in Public.</desc>
+  <defs>
+    <style type="text/css">
+      text {font-family:"Route Sans","Space Grotesk",Arial,sans-serif; font-weight:700; fill:#101f38}
+      .legend {font-size:24px; fill:#2f4566}
+      .stage {font-size:29px; fill:#2f4566}
+      .branch {font-size:38px}
+      .repository {font-size:26px; fill:#2f4566; letter-spacing:0.2px}
+      .track {fill:none; stroke-width:6.5; stroke-linejoin:round; stroke-linecap:round}
+      .special {stroke-dasharray:14.5 15.5}
+      .verb {font-size:32px}
+      .stop {fill:#fafcff; stroke:#101f38; stroke-width:6.5}
+      .guide {fill:none; stroke:#ccd9ea; stroke-width:1.8}
+      .axis {fill:none; stroke:#8ea8c6; stroke-width:4.5; stroke-dasharray:13 11}
+    </style>
+    <pattern id="diagonal-stripes" patternUnits="userSpaceOnUse" width="14" height="14">
+      <rect width="14" height="14" fill="#fafcff"/>
+      <path d="M-2 2 L2 -2 M-2 16 L16 -2 M12 16 L16 12" fill="none" stroke="#486383" stroke-width="3.2"/>
+    </pattern>
+    <g id="unspecified-key">
+      <rect x="-13" y="-15" width="26" height="30" fill="url(#diagonal-stripes)" stroke="none"/>
+      <path d="M-13 -15 V15 M13 -15 V15" fill="none" stroke="#2f4566" stroke-width="3.8"/>
+    </g>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="24" height="24">
+      <circle cx="12" cy="12" r="1.3" fill="#dee7f2"/>
+    </pattern>
+    <linearGradient id="top" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2f6fd"/><stop offset="100%" stop-color="#fafcff"/>
+    </linearGradient>
+    <g id="branch-icon" fill="#fafcff" stroke="#486383" stroke-width="3.2" stroke-linecap="round">
+      <path d="M4 5 V27 M4 24 C4 14 22 20 22 8" fill="none"/>
+      <circle cx="4" cy="5" r="3.9"/><circle cx="4" cy="27" r="3.9"/><circle cx="22" cy="6" r="3.9"/>
+    </g>
+    <g id="repo-icon" fill="none" stroke="#486383" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 17.5 V4 A3 3 0 0 1 4 1 H18 V15 H4 A3 3 0 0 0 4 21 H5 M16 21 H19 M18 15 V21"/>
+      <path d="M7.5 17.3 H13.5 V24.5 L10.5 22.25 L7.5 24.5 Z" fill="#486383" stroke="none"/>
+    </g>
+    <path id="tick" d="M-6 0 H6 M0 -6 V6" fill="none" stroke="#a8bcd4" stroke-width="2.4" stroke-linecap="round"/>
+    <marker id="head-update" viewBox="0 0 25 24" refX="13" refY="12" markerWidth="25" markerHeight="24" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#008074" d="M2 1 Q1 0.6 1 2.3 L5 12 L1 21.7 Q0.8 23.4 2 23 L23.1 13.2 Q25 12 23.1 10.8 Z"/>
+    </marker>
+    <marker id="head-review" viewBox="0 0 25 24" refX="13" refY="12" markerWidth="25" markerHeight="24" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#1761c6" d="M2 1 Q1 0.6 1 2.3 L5 12 L1 21.7 Q0.8 23.4 2 23 L23.1 13.2 Q25 12 23.1 10.8 Z"/>
+    </marker>
+    <marker id="head-audit" viewBox="0 0 25 24" refX="13" refY="12" markerWidth="25" markerHeight="24" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#bd5004" d="M2 1 Q1 0.6 1 2.3 L5 12 L1 21.7 Q0.8 23.4 2 23 L23.1 13.2 Q25 12 23.1 10.8 Z"/>
+    </marker>
+    <marker id="head-approve" viewBox="0 0 25 24" refX="13" refY="12" markerWidth="25" markerHeight="24" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#458015" d="M2 1 Q1 0.6 1 2.3 L5 12 L1 21.7 Q0.8 23.4 2 23 L23.1 13.2 Q25 12 23.1 10.8 Z"/>
+    </marker>
+    <marker id="head-publish" viewBox="0 0 25 24" refX="13" refY="12" markerWidth="25" markerHeight="24" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#8143c9" d="M2 1 Q1 0.6 1 2.3 L5 12 L1 21.7 Q0.8 23.4 2 23 L23.1 13.2 Q25 12 23.1 10.8 Z"/>
+    </marker>
+    <marker id="head-key" viewBox="0 0 25 24" refX="13" refY="12" markerWidth="25" markerHeight="24" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="#344b6a" d="M2 1 Q1 0.6 1 2.3 L5 12 L1 21.7 Q0.8 23.4 2 23 L23.1 13.2 Q25 12 23.1 10.8 Z"/>
+    </marker>
+  </defs>
+
+  <g id="background">
+    <rect width="1560" height="900" fill="#fafcff"/>
+    <rect width="1560" height="150" fill="url(#top)"/>
+    <rect x="270" y="134" width="1242" height="577" fill="url(#dots)" opacity=".76"/>
+  </g>
+
+  <g id="heading">
+    <g transform="translate(53 39)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" fill="none">
+      <path d="M7 45 V12 H43" stroke="#008074"/>
+      <path d="M7 45 C35 45 15 12 43 12" stroke="#1761c6"/>
+      <circle cx="7" cy="45" r="6" stroke="#008074" fill="#fafcff"/>
+      <circle cx="43" cy="12" r="6" stroke="#1761c6" fill="#fafcff"/>
+      <path d="M27 45 H51 M43 37 L51 45 L43 53" stroke="#8143c9"/>
+    </g>
+    <text x="128" y="84" font-size="49" letter-spacing="-1.6">Publishing workflow</text>
+    <g id="legend">
+      <use xlink:href="#unspecified-key" transform="translate(647 67)"/>
+      <text x="676" y="75" class="legend">Stage unspecified</text>
+      <path d="M932 67 H997" stroke="#344b6a" fill="none" stroke-width="5" stroke-linecap="round" marker-end="url(#head-key)"/>
+      <text x="1023" y="75" class="legend">Standard sense</text>
+      <path d="M1260 67 H1325" stroke="#344b6a" fill="none" stroke-width="5" stroke-dasharray="9.5 9" stroke-linecap="round" marker-end="url(#head-key)"/>
+      <text x="1350" y="75" class="legend">Special sense</text>
+    </g>
+    <path d="M50 130 H1510" class="guide"/>
+  </g>
+
+  <g id="guides">
+    <path class="guide" d="M274 228 H1510 M274 420 H1510 M274 612 H1510"/>
+    <g class="axis">
+      <path id="dev-guide" d="M660 149.5 V228 M660 605.5 V723"/>
+      <path id="rls-guide" d="M1030 149.5 V228 M1030 605.5 V723"/>
+      <path id="public-main-guide" d="M1400 149.5 V723"/>
+    </g>
+    <use xlink:href="#tick" x="1400" y="228"/>
+    <use xlink:href="#tick" x="1400" y="420"/>
+  </g>
+
+  <g id="stages">
+    <g stroke="#2f4566" fill="none" stroke-width="4.6" stroke-linejoin="round">
+      <circle cx="64" cy="228" r="11.5"/>
+      <rect x="53" y="409" width="22" height="22" rx="4.5"/>
+      <path d="M64 597 L79 612 L64 627 L49 612 Z"/>
+    </g>
+    <text x="94" y="238" class="stage">Committed</text>
+    <text x="94" y="430" class="stage">Staged</text>
+    <text x="94" y="622" class="stage">Unstaged</text>
+  </g>
+
+  <!-- The seven routes use five process names. Each name appears once. -->
+  <g id="processes">
+    <g id="update" data-from="private-main-unspecified" data-via="dev-unstaged" data-to="dev-committed">
+      <title>update · Private main, stage unspecified, via unstaged dev to committed dev</title>
+      <path class="track" stroke="#008074" d="M348 228 L660 612 V273" marker-end="url(#head-update)"/>
+      <text x="505" y="365" class="verb" style="fill:#008074">update</text>
+    </g>
+    <g id="review" data-from="dev-committed" data-to="rls-committed">
+      <title>review · committed dev to committed rls</title>
+      <path class="track" stroke="#1761c6" d="M665 245 L922 653 Q931 668 949 668 H1150 Q1172 668 1172 646 V305 Q1172 289.5 1157 283 L1067 244" marker-end="url(#head-review)"/>
+    </g>
+    <g id="review-special" data-from="dev-committed" data-to="rls-unstaged" data-sense="special">
+      <title>review (special sense) · committed dev to unstaged rls</title>
+      <path class="track special" stroke="#1761c6" d="M672 240.5 L1004 585" marker-end="url(#head-review)"/>
+      <text x="830" y="373" class="verb" style="fill:#1761c6">review</text>
+    </g>
+    <g id="audit" data-from="rls-unstaged" data-to="rls-committed">
+      <title>audit · unstaged rls directly to committed rls</title>
+      <path class="track" stroke="#bd5004" d="M1039 599 L1094 520 Q1100 511.5 1100 501 V339 Q1100 328.5 1094 320 L1053 261" marker-end="url(#head-audit)"/>
+    </g>
+    <g id="audit-special" data-from="rls-unstaged" data-to="rls-staged" data-sense="special">
+      <title>audit (special sense) · unstaged rls to staged rls</title>
+      <path class="track special" stroke="#bd5004" d="M1030 592 V457" marker-end="url(#head-audit)"/>
+      <text x="1006" y="485" text-anchor="end" class="verb" style="fill:#bd5004">audit</text>
+    </g>
+    <g id="approve" data-from="rls-staged" data-to="rls-committed">
+      <title>approve · staged rls to committed rls</title>
+      <path class="track" stroke="#458015" d="M1030 404 V265" marker-end="url(#head-approve)"/>
+      <text x="1006" y="319" text-anchor="end" class="verb" style="fill:#458015">approve</text>
+    </g>
+    <g id="publish" data-from="rls-committed" data-to="public-main-unstaged">
+      <title>publish · committed rls to unstaged main in Public</title>
+      <path class="track" stroke="#8143c9" d="M1048 228 H1140 Q1158 228 1168 244 L1379 579" marker-end="url(#head-publish)"/>
+      <text x="1257" y="341" class="verb" style="fill:#8143c9">publish</text>
+    </g>
+  </g>
+
+  <g id="states" class="stop" stroke-linejoin="round">
+    <g id="private-main-unspecified">
+      <title>Private main · stage unspecified</title>
+      <rect x="312" y="149.5" width="36" height="573.5" fill="url(#diagonal-stripes)" stroke="none"/>
+      <path id="private-main-guide" d="M312 149.5 V723 M348 149.5 V723" fill="none" stroke="#2f4566" stroke-width="4.5" stroke-linecap="butt"/>
+    </g>
+    <path id="dev-unstaged" d="M660 592 L680 612 L660 632 L640 612 Z"/>
+    <circle id="dev-committed" cx="660" cy="228" r="16"/>
+    <circle id="rls-committed" cx="1030" cy="228" r="16"/>
+    <rect id="rls-staged" x="1015" y="405" width="30" height="30" rx="6"/>
+    <path id="rls-unstaged" d="M1030 592 L1050 612 L1030 632 L1010 612 Z"/>
+    <path id="public-main-unstaged" d="M1400 592 L1420 612 L1400 632 L1380 612 Z"/>
+  </g>
+
+  <g id="repositories" transform="translate(0 32)">
+    <g id="repo-private">
+      <g id="private-main" transform="translate(330 721)">
+        <use xlink:href="#branch-icon" x="-65" y="-16"/>
+        <text class="branch" x="18" y="13" text-anchor="middle">main</text>
+      </g>
+      <path d="M202 749 V778 Q202 791 215 791 H255 M405 791 H445 Q458 791 458 778 V749" stroke="#748fb3" fill="none" stroke-width="2.5"/>
+      <use xlink:href="#repo-icon" x="271" y="778"/>
+      <text class="repository" x="301" y="799">Private</text>
+    </g>
+    <g id="repo-auditory">
+      <g id="dev" transform="translate(660 721)">
+        <use xlink:href="#branch-icon" x="-56" y="-16"/>
+        <text class="branch" x="18" y="13" text-anchor="middle">dev</text>
+      </g>
+      <g id="rls" transform="translate(1030 721)">
+        <use xlink:href="#branch-icon" x="-45" y="-16"/>
+        <text class="branch" x="19" y="13" text-anchor="middle">rls</text>
+      </g>
+      <path d="M540 749 V778 Q540 791 553 791 H759 M931 791 H1137 Q1150 791 1150 778 V749" stroke="#748fb3" fill="none" stroke-width="2.5"/>
+      <use xlink:href="#repo-icon" x="775" y="778"/>
+      <text class="repository" x="805" y="799">Auditory</text>
+    </g>
+    <g id="repo-public">
+      <g id="public-main" transform="translate(1400 721)">
+        <use xlink:href="#branch-icon" x="-65" y="-16"/>
+        <text class="branch" x="18" y="13" text-anchor="middle">main</text>
+      </g>
+      <path d="M1290 749 V778 Q1290 791 1303 791 H1330 M1470 791 H1497 Q1510 791 1510 778 V749" stroke="#748fb3" fill="none" stroke-width="2.5"/>
+      <use xlink:href="#repo-icon" x="1346" y="778"/>
+      <text class="repository" x="1376" y="799">Public</text>
+    </g>
+  </g>
+  <style type="text/css">
+    @font-face{font-family:"Route Sans";font-style:normal;font-weight:700;src:url("data:font/woff;base64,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") format("woff");}
+  </style>
+  <!-- Embedded typeface license
+Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+  -->
+</svg>

@@ -7,6 +7,11 @@ Keep several public versions of a text file you edit privately. For example, pub
 > [!IMPORTANT]
 > This project is purely vibe-coded, including this README. And it's in early development so there's no guarantee of everything actually.
 
+<p align="center">
+  <img src="docs/img/publishing-workflow-light.svg" alt="pub workflow" width="514"/>
+</p>
+<p align="center"> AI generated workflow diagram. To be Ai-edited. </p>
+
 ## Install on Ubuntu or WSL
 
 Currently `pub` is only tested on Ubuntu 26.04 LTS, WSL2 with Bash. May works if the environment is similar but who knows.
@@ -113,3 +118,49 @@ Browse [all documentation](docs/README.md) or jump to a task.
 | Resume a paused delivery or recover a competing edit | [Recovery](docs/recovery.md) |
 | Find the journal, Git references, and lock files | [Storage](docs/storage.md) |
 | Change the implementation or run tests | [Maintainer and code agent guide](docs/implementation.md) |
+
+## (Temp) Proposed 1.0.0 Commands Reference
+
+### Notations
+
+- `<sth>`: inline non-empty non-terminal. `'<sth>'`s are still non-terminal. unique in a line
+- `<sth>...`: one or more such things (maybe a group) joined by whitespace(s)
+- `<sth>..*`: one or more distinct items (maybe a group) joint by whitespace(s)
+- `[ <sth> ]`: zero or one such thing; optional group. internal whitespace is required for Obsidian not rendering `[-f]` as shell flags so bear with me.
+- `{<sth>}`: one normal group. internal whitespace is optional but should be symmetric
+- `<sth>,<sth>`: mutually exclusive within a normal group
+- `<sth> | <sth>`: mutually exclusive within a normal group or an optional group. surrounding space is required
+- `-<flag>`: short flag; as always, combinable
+- `--<flag>`: long flag
+- `--`: End of Options
+- `:=`: macro; scoped to the line above it; indent the definition
+- All args are positional except *some* flags
+- Allows clarification to specases
+
+### Commands
+
+`pub` 1.0.0 commands; used for input syntax analysis; semantic meaning and validity depends:
+
+```sh
+./install.sh [ --prefix <dir> ] [ --no-modify-path ]
+pub { -h | --help }
+pub -C <dir> <cmd> [ <arg>... ]
+pub prompt
+pub init [ --root <path>..* ] [ -bs | --verbose ]
+pub root [ {{add,set,del} <path>..* } | {ls,lst,list} ]
+pub list [ { {add,del,chg} {<apo> [ -z ] [ [ --src= ]<path> ] [ [ --rls= ]<rls-branch> ] [ [ --dst= ]<path> ] [ -c | --cleanup ]}... } | edit ]
+pub status [ -s | --short ]
+pub load
+pub update [ <apo> [ -n | --no-verify ] [ -p | --preview ] [ -r | --review ] [ --continue ] [ -f | --force ] ]...
+pub review [ <apo> <options> [ <rls-branch> <options> ]... ]...
+	<options> := [ -n | --no-verify ] [ -p | --preview ] [ --continue ] [ -f | --force ]
+pub publish [ <apo> <options> [ <rls-branch> <options> ]... ]...
+	<options> := [ -n | --no-verify ] [ -p | --preview ]
+pub { all | <apo>..* } --force [ --no-verify={pre,update,post,publish} ] [ --forced ]
+pub goto [ <apo> ] [ -s | --src | --private | -a | --apo | --auditory | -d | --dst | --public | -b | --back ]
+pub quit [ { -c | --clear } <path>..* | all ] [ -f | --force ]
+pub config [ --global  ] [ --editor=<text-editor> ] [ --goto-default={src,private,apo,auditory,dst,public} ] [ --default-rls-branch=<branch-name> ]
+./uninstall.sh [ --keep={auditories,publist} ]
+```
+
+where `<apo>` and `<rls-branch>` are resolved by the parser using registered names to delimit them.
