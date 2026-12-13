@@ -1,0 +1,4 @@
+interface:
+  display_name: "TODOs to GitHub Issues"
+  short_description: "Start with TODO: to draft pub issues as Markdown files"
+  default_prompt: "TODO:\nUse $todo-to-issues to prepare my notes as Markdown files for review."
