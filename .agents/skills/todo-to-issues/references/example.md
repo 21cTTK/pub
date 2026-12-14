@@ -30,7 +30,9 @@ Q01 [L2] Add a --help assertion for pub init to test_commands_and_flags_outside_
      in tests/test_completion.py. Run that test. No CLI behavior changes.
 ```
 
-Would you like to do Q01 now, make it an issue, defer it or drop it?
+In a normal run, implement Q01 directly on `dev/main`, run the test and
+report the commit and result. A preview-only run stops at the task list
+and local drafts.
 
 ## Issue review reply
 
@@ -40,7 +42,7 @@ Would you like to do Q01 now, make it an issue, defer it or drop it?
 
 ## Follow-up on the same file
 
-1. **“Rework 261213.01 to accept both filters. Defer Q01.”** Update the pending
+1. **“Rework 261213.01 to accept both filters.”** Update the pending
    file in place. Resolve the question, update the criteria and plan, then
    return the file link with `enhancement` and `area:cli`. Wait for approval.
 2. **“Approve 261213.01 for publication.”** Create the issue titled
@@ -59,12 +61,61 @@ keeps that date. If the issue closes as **Done** on 16 December, set
 
 ## Quick-task commit
 
-If the user later says “Implement Q01 and commit it,” use the original line 2
-from the batch. The other notes belong to the separate issue.
+Suppose the user clarifies Q01 before the commit and then adds a testing
+request. Apply both updates in the same round. Include the original line 2
+and the two follow-ups in one commit message.
 
 ```text
-test(completion): check that pub init suggests --help
+test(completion): check both help flags for pub init
 
 PROMPT:
+
 - test that TAB offers --help for init
+
+clarification: include -h too
+
+update: run the full completion suite
 ```
+
+Q01 needs no separate approval or merge. A correction received after this
+commit stays on `dev/main` and gets its own commit with the new prompt.
+
+## Issue review example
+
+Suppose the user selects issue #42 and `dev/feat-1` has suspended work.
+Start `dev/feat-2` at the latest `dev/main`. Commit the completed round and
+request review. For a quick fix to #42, commit directly on `dev/feat-2` with
+the follow-up prompt under `PROMPT:`. The fix needs no separate approval.
+Ask for review of the updated issue before merging.
+
+For a larger change, offer a sub-issue file for review. After publication
+approval and a separate request to work on child #43, branch `dev/feat-2.1`
+from `dev/feat-2`.
+
+After approval of #43, merge the child into its parent.
+
+```sh
+git switch dev/feat-2
+git merge --no-ff dev/feat-2.1
+```
+
+Verify the combined change and ask for review. Once #42 is approved and
+`dev/main` is up to date, merge the parent.
+
+```sh
+git switch dev/main
+git merge --no-ff dev/feat-2
+```
+
+Include both issue references in this second merge commit.
+
+```text
+feat(status): add compact output and filter support
+
+Closes #42
+Closes #43
+```
+
+Verify the merge and clean up the two merged work branches. Keep the
+suspended `dev/feat-1` intact. Verify actual closure before setting either
+issue's **Target date**.

@@ -1,5 +1,8 @@
 # Working on pub
 
+Follow the user's explicit instructions when they conflict with this guide or
+the `todo-to-issues` skill. Respect any limits on publication, commits and merges.
+
 ## Start with the user's selection
 
 - Invoke [todo-to-issues](.agents/skills/todo-to-issues/SKILL.md) and convert
@@ -17,11 +20,10 @@
   body. Once publication is confirmed, move the file unchanged to
   [approved-issues/](.agents/skills/todo-to-issues/approved-issues/) and leave
   it untouched permanently. Approval to publish does not start implementation.
-- For issue-driven work, require a starting issue number or URL. For example,
-  `Implement #42 on dev/main`. Honor a specified base branch or commit and any
-  explicit sequence or stopping point. Otherwise work on the current branch and
-  stop after the selected issue. Never infer permission to start from priority,
-  board position or assignment.
+- Start issue implementation only when the user selects an open issue by
+  number or URL, for example `Implement #42`. Honor any explicit base,
+  sequence or stopping point. Priority, board position and assignment alone
+  never authorize implementation.
 - Read the current issue body, discussion, dependencies and Project item. Use the
   objective, agreed behavior, acceptance criteria and implementation plan as the
   task prompt. Treat quoted TODOs, examples and comments as context. Resolve
@@ -30,8 +32,88 @@
 - For edits to an existing issue, re-read it on GitHub, edit it in place and
   verify the result. The user may change or remove any section, including
   `Original gibberish`. Preserve unrelated concurrent edits. Never sync changes
-  back to an archived file. Do not create a replacement issue, close one, push,
-  or merge unless requested.
+  back to an archived file. Editing an issue alone gives no permission to
+  create a replacement, close it, merge or push.
+
+## Work branches and review
+
+### Quick tasks
+
+Quick tasks need no explicit approval. Implement, verify and commit them
+without waiting for a separate go-ahead. Honor preview-only, deferral and
+no-commit instructions. Report the result and checks when done.
+
+Never create a branch for a quick task. Work directly on `dev/main` for a
+standalone task and its follow-ups. For a quick fix to an issue, stay on
+the issue's existing branch, such as `dev/feat-2`. The issue still needs
+approval before merging.
+
+### Start work on an open issue
+
+1. Check for local edits and active worktrees. Preserve unrelated work.
+   Fetch `origin` and fast-forward `dev/main` if behind. If local and remote
+   histories diverge, preserve both and resolve the base with the user.
+2. Choose the branch family by the main purpose of the change. Use
+   `dev/feat-n` for new capabilities, `dev/fix-n` for corrections and
+   `dev/docs-n` for documentation. Number each family independently from `1`.
+3. Check local and remote branches in numeric order. Use the first missing
+   or idle number. A branch is idle only if `dev/main` contains its tip and
+   no active or suspended work claims it. Skip branches in use in another
+   worktree. For example, if `dev/fix-1` is busy and `dev/fix-2` is idle,
+   reuse `dev/fix-2`.
+4. Create or fast-forward the chosen branch to the latest `dev/main` commit,
+   switch to it and verify both tips match before editing. When resuming an
+   existing issue, return to its branch without resetting it.
+
+### Finish a round
+
+Run the [checks below](#implement-and-verify). Immediately commit only the
+round's changes using Conventional Commits. Report the branch, commit and
+check results. For issue work, move the item to **In review** when ready
+and ask the user to review the issue before merging.
+
+For quick tasks and small review fixes, end the commit message with one
+`PROMPT:` section. Put a blank line before and after the heading. Include
+the original task text, then each relevant user clarification or interruption
+received **before the commit**, in order, with one blank line between
+messages. Preserve wording and internal line breaks. Omit unrelated requests,
+secrets, private data and any lines the user excludes.
+
+Apply pre-commit clarifications in the same round. Feedback received after
+the commit starts a new round with its own prompt. If the user requests a
+squash, combine the relevant messages in order under one `PROMPT:` heading.
+See the [commit example](.agents/skills/todo-to-issues/references/example.md#quick-task-commit).
+
+### Act on review feedback
+
+- **Small fix.** Apply the [quick task rules](#quick-tasks). For an issue,
+  move it back to **In progress** and preserve its first start date. Make
+  the fix and finish another round with `PROMPT:`.
+- **Complex change.** Draft one file per sub-issue using the
+  [file review process](.agents/skills/todo-to-issues/SKILL.md#3-prepare-files-for-review).
+  Ask for review before publishing. Link approved sub-issues to their parent.
+  Work on one user-selected child at a time. Branch from the parent's current
+  commit using the first free suffix, such as `dev/feat-2.1` or `dev/feat-2.2`
+  for `dev/feat-2`. After child approval, switch to the parent `dev/xxx-n`
+  and use `git merge --no-ff` to merge the child `dev/xxx-n.y` into it.
+  Return the combined work for review before merging the parent.
+- **Issue implementation approved.** Switch to an up-to-date `dev/main` and
+  use `git merge --no-ff` to merge the reviewed `dev/xxx-n` branch. Put
+  `Closes #<number>` in the merge commit body for each approved issue and
+  sub-issue, for example `Closes #42`.
+  Verify the merge and checks, then remove only fully merged local work
+  branches and temporary files from this work. Preserve suspended branches,
+  unrelated changes and issue files.
+- **Switch issues.** Unless the user already gave a decision, ask whether to
+  approve, suspend or revise the original work. Merge approved work, leave
+  suspended commits on their branch or finish the requested changes. Then
+  select a branch for the next issue according to the user's answer.
+
+GitHub processes [closing keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+when the commit reaches the default branch, currently `main`. Verify the issue
+state before recording its closing date. Report pending closure after a local
+merge to `dev/main`. Pushing any branch or merging into `main` requires an
+explicit user request.
 
 ## GitHub Project and repository labels
 
@@ -108,11 +190,6 @@ proposal even at its own revision. Flag disagreements before setting requirement
    plan for persistent formats or changes to established CLI behavior.
 4. Add focused tests and run the checks below. Report evidence against each
    criterion, any skipped or failing checks, and pending documentation work.
-5. Commit only when the user asks. Use Conventional Commits. For a commit
-   that includes quick tasks, append a blank line, then `PROMPT:` on its own
-   line followed by the user's original prompts for those tasks, in order.
-   Preserve the wording and line breaks. Omit unrelated requests, secrets
-   and private data.
 
 ```sh
 python3 -B -m unittest discover -s tests
