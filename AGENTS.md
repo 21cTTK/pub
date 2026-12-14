@@ -37,6 +37,9 @@ the `todo-to-issues` skill. Respect any limits on publication, commits and merge
 
 ## Work branches and review
 
+`dev/main` is the GitHub default branch and the target for approved issue
+work. `main` is the release branch.
+
 ### Quick tasks
 
 Quick tasks need no explicit approval. Implement, verify and commit them
@@ -94,13 +97,14 @@ See the [commit example](.agents/skills/todo-to-issues/references/example.md#qui
   Ask for review before publishing. Link approved sub-issues to their parent.
   Work on one user-selected child at a time. Branch from the parent's current
   commit using the first free suffix, such as `dev/feat-2.1` or `dev/feat-2.2`
-  for `dev/feat-2`. After child approval, switch to the parent `dev/xxx-n`
+  for `dev/feat-2`.
+- **Sub-issue implementation approved.** Switch to the parent `dev/xxx-n`
   and use `git merge --no-ff` to merge the child `dev/xxx-n.y` into it.
-  Return the combined work for review before merging the parent.
-- **Issue implementation approved.** Switch to an up-to-date `dev/main` and
-  use `git merge --no-ff` to merge the reviewed `dev/xxx-n` branch. Put
-  `Closes #<number>` in the merge commit body for each approved issue and
-  sub-issue, for example `Closes #42`.
+  [Close the sub-issue](#closing-issues) immediately after verifying the
+  merge. Keep the parent open and return the combined work for review.
+- **Top-level issue approved.** Switch to an up-to-date `dev/main` and
+  use `git merge --no-ff` to merge the reviewed `dev/xxx-n` branch. Follow
+  the [closing keyword rules](#closing-issues) for the merge message.
   Verify the merge and checks, then remove only fully merged local work
   branches and temporary files from this work. Preserve suspended branches,
   unrelated changes and issue files.
@@ -109,11 +113,30 @@ See the [commit example](.agents/skills/todo-to-issues/references/example.md#qui
   suspended commits on their branch or finish the requested changes. Then
   select a branch for the next issue according to the user's answer.
 
+### Closing issues
+
+Put `Closes #<number>` on its own line in the body of the merge commit for
+the approved issue. Use plain references such as `Refs #43` in earlier commits.
+Check the full message, including `PROMPT:`, for unintended closing keywords.
+
+- **Sub-issue into its parent.** Use the child's number in the merge commit.
+  Once the merge succeeds and checks pass, immediately use the GitHub access
+  token to [close the child through the API](https://docs.github.com/en/rest/issues/issues#update-an-issue)
+  as completed. Keep the token out of commits and logs. This step needs
+  neither a push nor approval of the parent.
+- **Top-level issue into `dev/main`.** Use the top-level issue's number.
+  Omit closing lines for children already handled in their own merges.
+  Report closure as pending until the commit reaches `dev/main` on GitHub.
+  Pushing any branch or merging into `main` requires an explicit user request.
+
 GitHub processes [closing keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
-when the commit reaches the default branch, currently `main`. Verify the issue
-state before recording its closing date. Report pending closure after a local
-merge to `dev/main`. Pushing any branch or merging into `main` requires an
-explicit user request.
+in commit messages when the commits reach `dev/main` on GitHub. In pull
+request descriptions, the keywords apply only to PRs targeting `dev/main`.
+
+For either path, verify closure on GitHub before marking the Project item
+**Done** and setting **Target date** to the actual closing date. If closure
+fails or is uncertain, report it as pending and re-read the issue before
+retrying. Leave the date blank until closure is confirmed.
 
 ## GitHub Project and repository labels
 
@@ -144,8 +167,8 @@ Project before adding an item. Link each issue once.
 | Backlog | Deferred, blocked or awaiting a decision |
 | Ready | Approved, actionable and unblocked |
 | In progress | The user has selected the issue and implementation has begun |
-| In review | Implementation and verification are complete and the change awaits the author's review |
-| Done | The change has merged, or the user confirms completion |
+| In review | The verified change awaits the author's review or issue closure on GitHub |
+| Done | GitHub confirms the issue was closed as completed, or the user confirms completion |
 
 | Project field | When and what to record |
 | --- | --- |

@@ -92,30 +92,26 @@ For a larger change, offer a sub-issue file for review. After publication
 approval and a separate request to work on child #43, branch `dev/feat-2.1`
 from `dev/feat-2`.
 
-After approval of #43, merge the child into its parent.
+When the user approves the solution for #43, merge it into its parent.
 
 ```sh
 git switch dev/feat-2
-git merge --no-ff dev/feat-2.1
+git merge --no-ff dev/feat-2.1 -m "feat(status): support filters in compact output" -m "Closes #43"
 ```
 
-Verify the combined change and ask for review. Once #42 is approved and
-`dev/main` is up to date, merge the parent.
+Verify the merge and immediately use the GitHub access token to close #43
+as completed through the API. Confirm closure, mark its Project item **Done**
+and set **Target date** to its closing date. Leave #42 open and ask the
+user to review the combined work.
+
+Once the user approves #42 and `dev/main` is up to date, merge the parent.
 
 ```sh
 git switch dev/main
-git merge --no-ff dev/feat-2
+git merge --no-ff dev/feat-2 -m "feat(status): add compact output" -m "Closes #42"
 ```
 
-Include both issue references in this second merge commit.
-
-```text
-feat(status): add compact output and filter support
-
-Closes #42
-Closes #43
-```
-
-Verify the merge and clean up the two merged work branches. Keep the
-suspended `dev/feat-1` intact. Verify actual closure before setting either
-issue's **Target date**.
+Verify the merge and clean up both merged work branches. Keep the suspended
+`dev/feat-1` intact. Report #42 as pending while the merge is local. Push
+only if the user requests it. Once the merge reaches `dev/main` on GitHub,
+verify closure of #42 before marking it **Done** and recording its **Target date**.

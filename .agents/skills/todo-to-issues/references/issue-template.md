@@ -33,7 +33,7 @@ Label suggestions clearly until the user decides.
 1. Identify the relevant tests and describe the failing or missing case.
 2. Name the concrete changes in the affected modules, in dependency order.
 3. Describe how to verify the outcome, including regression checks. Identify
-   documentation due at the merge into `main` or explicitly requested earlier.
+   documentation due at the release merge into `main` or requested earlier.
 
 ### Relevant code
 
